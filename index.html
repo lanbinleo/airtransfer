@@ -23,6 +23,9 @@
             <button class="theme-toggle" id="themeToggle">
                 <i class="fas fa-moon"></i>
             </button>
+            <button class="settings-toggle" id="settingsToggle">
+                <i class="fas fa-cog"></i>
+            </button>
         </div>
     </header>
 
@@ -53,6 +56,28 @@
                     <span id="fileName"></span>
                     <span id="fileSize"></span>
                 </div>
+
+                <details class="mb-3" style="width: 100%; text-align: left; color: var(--text-color);">
+                    <summary style="cursor: pointer; margin-bottom: 10px; font-weight: 500;">
+                        <i class="fas fa-cog mr-2"></i>
+                        <span data-i18n="advancedOptions" style="user-select: none;">Advanced Options</span>
+                    </summary>
+                    <div class="advanced-options-form" style="padding: 10px; background: var(--bg-secondary); border-radius: 8px;">
+                        <div class="form-group mb-2">
+                            <label for="maxDownloads" style="display: block; margin-bottom: 5px; font-size: 0.9em;">
+                                <span data-i18n="maxDownloads">Max Downloads</span>
+                            </label>
+                            <input type="number" id="maxDownloads" class="input" value="2" min="1" style="width: 100%; padding: 8px;">
+                        </div>
+                        <div class="form-group">
+                            <label for="maxRetention" style="display: block; margin-bottom: 5px; font-size: 0.9em;">
+                                <span data-i18n="maxRetention">Max Retention (Hours)</span>
+                            </label>
+                            <input type="number" id="maxRetention" class="input" value="2" min="1" style="width: 100%; padding: 8px;">
+                        </div>
+                    </div>
+                </details>
+
                 <button id="uploadBtn" class="btn btn-primary btn-full">
                     <i class="fas fa-upload mr-2"></i>
                     <span data-i18n="startUpload">Start Upload</span>
@@ -115,6 +140,12 @@
             </button>
             <h3 class="modal-title" data-i18n="enterToken">Enter Token</h3>
             <input type="text" id="tokenInput" class="input input-token" placeholder="Token" />
+            
+            <div class="form-group mt-3" style="text-align: left; display: flex; align-items: center; justify-content: center;">
+                <input type="checkbox" id="guestLogin" checked style="margin-right: 8px; width: auto; cursor: pointer;">
+                <label for="guestLogin" data-i18n="loginAsGuest" style="cursor: pointer; margin-bottom: 0;">Login as Guest</label>
+            </div>
+
             <button id="tokenSubmit" class="btn btn-primary btn-full mt-3" data-i18n="submit">Submit</button>
             <p id="tokenError" class="status-error mt-3"></p>
             <p class="status-info">If you are a reciever, just close the modal.</p>
